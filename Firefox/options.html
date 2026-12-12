@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Live — настройки</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="options">
+  <header class="masthead"><img src="icon.svg" width="32" height="32" alt=""><h1>Music Live</h1></header>
+  <section>
+    <h2>Spotify</h2>
+    <p>Добавьте этот Redirect URI в настройки приложения в <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a>.</p>
+    <div class="actions"><code id="redirect"></code><button id="copy" disabled>Скопировать</button></div>
+    <form id="spotify-form">
+      <label for="client-id">Client ID</label>
+      <input id="client-id" autocomplete="off" required pattern="[A-Za-z0-9]{32}">
+      <div class="actions"><button id="spotify-connect" class="accent" disabled>Подключить Spotify</button><button id="spotify-disconnect" type="button" disabled>Отключить</button></div>
+    </form>
+    <p class="status" id="spotify-status" role="status"></p>
+  </section>
+  <section>
+    <h2>ИИ-провайдер</h2>
+    <form id="hub-form">
+      <label for="hub-endpoint">Адрес API</label>
+      <input id="hub-endpoint" type="url" value="https://api.openai.com/v1" required>
+      <label for="hub-key">Ключ API</label>
+      <input id="hub-key" type="password" autocomplete="off" required>
+      <div class="actions"><button id="hub-connect" class="accent" disabled>Подключить ИИ</button><button id="hub-disconnect" type="button" disabled>Отключить</button></div>
+    </form>
+    <label for="model">Модель</label>
+    <select id="model" disabled></select>
+    <p class="status" id="hub-status" role="status"></p>
+  </section>
+  <p class="status">Ключ и токены действуют до закрытия Firefox. Диалог отправляется выбранному провайдеру по запросу. Пульт Spotify не передаёт туда данные.</p>
+</body>
+</html>

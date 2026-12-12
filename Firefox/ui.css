@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+:root {
+  color-scheme: dark;
+  font: 14px/1.4 system-ui, sans-serif;
+  --surface: #18191c;
+  --raised: #242529;
+  --border: #3b3d42;
+  --ink: #f6f1eb;
+  --muted: #bbb6b1;
+  --accent: #ff9e48;
+}
+
+html, body { margin: 0; background: var(--surface); color: var(--ink); }
+.panel {
+  width: 380px;
+  height: 450px;
+  padding: 14px;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 11px;
+}
+.panel main { min-height: 0; overflow: auto; scrollbar-width: thin; }
+.masthead, .actions, .transport, .timeline, .compose {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.masthead strong { flex: 1; font-size: 18px; font-weight: 680; }
+.masthead img { flex: 0 0 auto; }
+.masthead button { width: 34px; padding-inline: 0; }
+.switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.view { display: flex; flex-direction: column; gap: 10px; }
+button, input, textarea, select { color: inherit; font: inherit; }
+button, select, textarea, input:not([type="range"], [type="checkbox"]) {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: var(--raised);
+}
+button { cursor: pointer; }
+button:disabled, input:disabled, select:disabled { opacity: .48; cursor: default; }
+button:not(:disabled):hover { border-color: var(--accent); }
+[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.accent { background: var(--accent); border-color: var(--accent); color: #20150d; font-weight: 700; }
+.actions .accent { flex: 1; }
+
+.track {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--raised);
+}
+.artwork {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #363137;
+  color: var(--accent);
+  font-size: 27px;
+}
+.artwork img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.details { min-width: 0; flex: 1; }
+.details > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.details a { font-weight: 680; font-size: 16px; color: var(--ink); text-decoration: none; }
+.details a[href]:hover { text-decoration: underline; }
+.details div, .status, .follow, .transport label, .timeline { font-size: 12px; color: var(--muted); }
+.status { margin: 0; overflow-wrap: anywhere; }
+#global-status:empty { display: none; }
+.timeline span { width: 32px; text-align: center; font-variant-numeric: tabular-nums; }
+input[type="range"] { flex: 1; min-width: 0; }
+input[type="range"], input[type="checkbox"] { margin: 0; accent-color: var(--accent); }
+.transport button { width: 36px; height: 36px; padding: 0; flex-shrink: 0; }
+.follow { white-space: nowrap; display: flex; gap: 5px; align-items: center; }
+
+#chat { height: 100%; }
+#chat select { flex: 1; }
+#messages { flex: 1; min-height: 45px; overflow: auto; scrollbar-width: thin; }
+.message { padding: 8px 10px; margin: 0 0 7px; border-radius: 9px; background: var(--raised); white-space: pre-wrap; overflow-wrap: anywhere; }
+.message strong { display: block; color: var(--accent); font-size: 11px; margin-bottom: 4px; }
+.compose { align-items: stretch; }
+.compose textarea { flex: 1; resize: none; }
+.secondary { align-self: start; padding: 4px 8px; font-size: 12px; }
+
+.options { max-width: 680px; margin: 24px auto; padding: 0 18px 24px; }
+.options section { margin: 0 0 18px; padding: 16px; background: var(--raised); border-radius: 12px; }
+.options h1, .options h2 { margin: 0; }
+.options label { display: block; margin: 10px 0 4px; }
+.options input, .options select { width: 100%; margin-bottom: 8px; }
+.options .status { margin-top: 10px; }
+.options .accent { flex: 0 1 auto; }
+.options code { min-width: 0; overflow-wrap: anywhere; }
+.options a { color: var(--accent); }

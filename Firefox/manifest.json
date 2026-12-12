@@ -1,0 +1,33 @@
+{
+  "manifest_version": 2,
+  "name": "Music Live",
+  "version": "1.1.0",
+  "description": "Пульт Spotify и музыкальный диалог",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "music-live-public@example.invalid",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "identity",
+    "https://accounts.spotify.com/*",
+    "https://api.spotify.com/*",
+    "http://127.0.0.1/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "page": "background.html"
+  },
+  "browser_action": {
+    "default_title": "Music Live",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html",
+    "default_area": "navbar"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": "script-src 'self'; object-src 'none'; img-src 'self' https://i.scdn.co https://mosaic.scdn.co"
+}

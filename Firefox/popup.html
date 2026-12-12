@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru" class="pop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Music Live</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="panel">
+  <header class="masthead">
+    <img src="icon.svg" width="26" height="26" alt="">
+    <strong>Music Live</strong>
+    <button id="settings" type="button" aria-label="Настройки" title="Настройки">⚙</button>
+  </header>
+  <nav class="switcher" aria-label="Режим">
+    <button id="player-tab" aria-pressed="true" aria-controls="player">Плеер</button>
+    <button id="chat-tab" aria-pressed="false" aria-controls="chat">Диалог</button>
+  </nav>
+  <main>
+    <section id="player" class="view">
+      <div class="track">
+        <div class="artwork" aria-hidden="true">♫<img id="cover" alt="" hidden></div>
+        <div class="details">
+          <a id="track-name" target="_blank" rel="noopener">Пульт Spotify</a>
+          <div id="artist"></div>
+          <div id="album"></div>
+          <div id="device"></div>
+        </div>
+      </div>
+      <div class="timeline">
+        <span id="elapsed">0:00</span>
+        <input id="seek" type="range" min="0" max="1" value="0" aria-label="Позиция" disabled>
+        <span id="duration">0:00</span>
+      </div>
+      <div class="transport">
+        <button data-command="previous" aria-label="Предыдущий трек" title="Предыдущий трек" disabled>⏮</button>
+        <button id="play" data-command="toggle" aria-label="Воспроизвести" class="accent" disabled>▶</button>
+        <button data-command="next" aria-label="Следующий трек" title="Следующий трек" disabled>⏭</button>
+        <label for="volume">Громкость</label><input id="volume" type="range" min="0" max="100" value="0" disabled>
+      </div>
+      <div class="actions">
+        <button id="shuffle" data-command="shuffle" aria-pressed="false" disabled>Случайно</button>
+        <button id="repeat" data-command="repeat" disabled>Повтор</button>
+        <button id="art" aria-pressed="false" disabled>Обложка</button>
+      </div>
+      <div class="actions">
+        <button id="refresh" class="accent">Обновить Spotify</button>
+        <label class="follow"><input id="follow" type="checkbox" disabled> Авто</label>
+      </div>
+      <p id="player-status" class="status" role="status">Проверяем подключение Spotify…</p>
+    </section>
+    <section id="chat" class="view" hidden>
+      <div class="actions">
+        <select id="angle" aria-label="Ракурс">
+          <option value="general">Свободный диалог</option>
+          <option value="history">История</option>
+          <option value="aesthetics">Эстетика</option>
+          <option value="form">Форма</option>
+          <option value="recording">Запись</option>
+        </select>
+        <select id="depth" aria-label="Подробность">
+          <option value="short">Кратко</option>
+          <option value="normal">Обычно</option>
+          <option value="detailed">Подробно</option>
+        </select>
+      </div>
+      <div id="messages" role="log" aria-label="Диалог" tabindex="0"></div>
+      <p id="chat-status" class="status" role="status">Проверяем подключение ИИ…</p>
+      <form id="ask-form" class="compose">
+        <textarea id="question" rows="2" maxlength="4000" aria-label="Вопрос о музыке" placeholder="Вопрос о музыке…"></textarea>
+        <button id="send" class="accent" disabled>Спросить</button>
+      </form>
+      <button id="clear" class="secondary" disabled>Очистить диалог</button>
+    </section>
+  </main>
+  <span id="global-status" class="status" role="status"></span>
+</body>
+</html>
